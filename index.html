@@ -3,28 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Portfolio — Interview Dashboard</title>
+<meta name="description" content="Nicholas Ferreira's portfolio of AI, full-stack, and interactive products built to solve real problems.">
+<meta name="theme-color" content="#f6f4ee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Portfolio — Nicholas Ferreira">
+<meta property="og:description" content="AI products built to solve real problems.">
+<meta property="og:url" content="https://nicholasaryelferreira.github.io/portfolio/">
+<meta property="og:image" content="https://nicholasaryelferreira.github.io/portfolio/assets/og-project-portfolio.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Project Portfolio — Nicholas Ferreira">
+<meta name="twitter:description" content="AI products built to solve real problems.">
+<meta name="twitter:image" content="https://nicholasaryelferreira.github.io/portfolio/assets/og-project-portfolio.png">
+<title>Project Portfolio</title>
 <style>
   :root{
-    --bg:#0a0e1a;
-    --bg-2:#0f1424;
-    --panel:#141a2e;
-    --panel-2:#1a2138;
-    --border:#243049;
-    --text:#e8edf7;
-    --muted:#8a96b3;
-    --accent:#5b8dff;
-    --accent-2:#22d3a6;
-    --accent-3:#c084fc;
-    --warn:#ffb347;
-    --shadow:0 18px 50px rgba(0,0,0,.45);
+    --bg:#f6f4ee;
+    --bg-2:#fbfaf6;
+    --panel:#fffef9;
+    --panel-2:#eef2eb;
+    --border:#d6ddd3;
+    --text:#17231d;
+    --muted:#68766e;
+    --accent:#245d43;
+    --accent-2:#2d9166;
+    --accent-3:#d6a625;
+    --warn:#c8841f;
+    --shadow:0 20px 55px rgba(29,48,37,.13);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:radial-gradient(1200px 700px at 80% -10%,rgba(91,141,255,.14),transparent 60%),
-               radial-gradient(900px 600px at 0% 10%,rgba(34,211,166,.10),transparent 55%),
+    background:radial-gradient(1200px 700px at 86% -10%,rgba(82,139,104,.18),transparent 60%),
+               radial-gradient(900px 600px at 0% 10%,rgba(239,204,85,.15),transparent 55%),
                var(--bg);
     color:var(--text);
     min-height:100vh;
@@ -54,7 +65,7 @@
     background:var(--panel);border:1px solid var(--border);border-radius:999px;
     padding:9px 16px;transition:.18s;
   }
-  .gh:hover{border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+  .gh:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 
   /* Stats */
   .stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
@@ -70,7 +81,7 @@
   .chip{
     cursor:pointer;border:1px solid var(--border);background:var(--panel);
     color:var(--muted);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;
-    transition:.18s;user-select:none;
+    transition:.18s;user-select:none;font-family:inherit;
   }
   .chip:hover{color:var(--text);border-color:var(--accent)}
   .chip.active{background:linear-gradient(100deg,var(--accent),var(--accent-3));color:#fff;border-color:transparent}
@@ -78,7 +89,7 @@
   /* Grid */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px}
   .card{
-    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    background:var(--panel);
     border:1px solid var(--border);border-radius:18px;padding:24px;
     cursor:pointer;position:relative;overflow:hidden;transition:.22s;
     display:flex;flex-direction:column;
@@ -119,7 +130,7 @@
   }
   .overlay.open{display:flex}
   .modal{
-    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    background:var(--panel);
     border:1px solid var(--border);border-radius:20px;max-width:780px;width:100%;
     box-shadow:var(--shadow);animation:pop .22s ease;
   }
@@ -133,7 +144,7 @@
     border:1px solid var(--border);background:var(--panel-2);color:var(--muted);
     font-size:20px;cursor:pointer;line-height:1;transition:.15s;
   }
-  .close:hover{color:#fff;border-color:var(--accent)}
+  .close:hover{color:var(--accent);border-color:var(--accent)}
   .mbody{padding:26px 30px 32px}
   .mbody section{margin-bottom:24px}
   .mbody h4{
@@ -150,6 +161,49 @@
   .mstack{display:flex;flex-wrap:wrap;gap:8px}
   .mstack .pill{font-size:12px;padding:5px 11px}
 
+
+  /* Product screenshots */
+  .shot{
+    height:220px;margin:-24px -24px 22px;overflow:hidden;position:relative;
+    background:#edf1eb;border-bottom:1px solid var(--border);
+  }
+  .shot::after{
+    content:"Product screenshot";position:absolute;left:14px;top:14px;
+    padding:6px 9px;border:1px solid rgba(23,35,29,.14);border-radius:999px;
+    background:rgba(255,254,249,.9);color:var(--text);font-size:9px;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;backdrop-filter:blur(8px);
+  }
+  .shot img{
+    width:100%;height:100%;display:block;object-fit:cover;object-position:center top;
+    transition:transform .35s ease;
+  }
+  .card:hover .shot img{transform:scale(1.025)}
+  .card[data-project="glotta"] .shot{background:#21173c}
+  .card[data-project="glotta"] .shot img{object-fit:contain;padding:12px}
+  .card[data-project="embervale"] .shot img{image-rendering:pixelated}
+  .shot-fallback{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:9px;align-items:center;padding:54px 18px 20px;
+    background:linear-gradient(135deg,#edf4ef,#faf3df);
+  }
+  .shot-fallback::after{content:"Service workflow"}
+  .flow-node{
+    padding:15px 7px;border:1px solid var(--border);border-radius:11px;background:#fff;
+    color:var(--muted);font-size:10px;font-weight:800;text-align:center;text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .modal-shot{
+    margin:0 0 24px;max-height:390px;overflow:hidden;border:1px solid var(--border);
+    border-radius:14px;background:#eef2eb;
+  }
+  .modal-shot img{width:100%;max-height:390px;display:block;object-fit:contain;background:#fff}
+  .modal-shot.glotta img{background:#21173c}
+  .modal-shot.pixel img{image-rendering:pixelated}
+  .repo-button{
+    display:inline-flex;align-items:center;justify-content:center;margin-top:2px;
+    padding:10px 15px;border:1px solid var(--accent);border-radius:999px;
+    color:#fff;background:var(--accent);font-size:13px;font-weight:700;text-decoration:none;
+  }
+  .repo-button:hover{background:#174831}
   footer{margin-top:60px;text-align:center;color:var(--muted);font-size:13px}
   @media(max-width:560px){.wrap{padding:32px 16px 60px}.grid{grid-template-columns:1fr}}
 </style>
@@ -175,10 +229,10 @@
   </header>
 
   <div class="filters" id="filters">
-    <span class="chip active" data-filter="all">All</span>
-    <span class="chip" data-filter="ai">AI &amp; LLM</span>
-    <span class="chip" data-filter="fullstack">Full-Stack</span>
-    <span class="chip" data-filter="game">Games</span>
+    <button type="button" class="chip active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI &amp; LLM</button>
+    <button type="button" class="chip" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+    <button type="button" class="chip" data-filter="game" aria-pressed="false">Games</button>
   </div>
 
   <div class="grid" id="grid"></div>
@@ -186,7 +240,7 @@
   <footer>Click any card to explore · Press <b>Esc</b> to close · <a href="https://github.com/NicholasAryelFerreira" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">github.com/NicholasAryelFerreira</a></footer>
 </div>
 
-<div class="overlay" id="overlay">
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Project details">
   <div class="modal" id="modal"></div>
 </div>
 
@@ -194,6 +248,8 @@
 const projects = [
   {
     id:"stock",
+    image:"assets/projects/stock-dashboard.png",
+    repo:"https://github.com/NicholasAryelFerreira/stock-tracker",
     icon:"📈",
     title:"Stock Tracker",
     tagline:"AI-Powered Market Intelligence",
@@ -210,6 +266,8 @@ const projects = [
   },
   {
     id:"veris",
+    image:"assets/projects/veris-dashboard.png",
+    repo:"https://github.com/NicholasAryelFerreira/veris-claims-eligibility",
     icon:"🧾",
     title:"Veris Claims Eligibility",
     tagline:"OpenAI Medical Bill Review",
@@ -226,6 +284,8 @@ const projects = [
   },
   {
     id:"spam",
+    image:null,
+    repo:"https://github.com/NicholasAryelFerreira/spam-filter",
     icon:"📬",
     title:"Outlook AI Spam Filter",
     tagline:"Automated Junk Email Triage",
@@ -242,6 +302,8 @@ const projects = [
   },
   {
     id:"glotta",
+    image:"assets/projects/glotta-speaker-dashboard.png",
+    repo:"https://github.com/NicholasAryelFerreira/glotta",
     icon:"🌐",
     featured:true,
     title:"Glotta",
@@ -259,6 +321,8 @@ const projects = [
   },
   {
     id:"embervale",
+    image:"assets/projects/embervale-overworld.png",
+    repo:"https://github.com/NicholasAryelFerreira/embervale",
     icon:"⚔️",
     title:"Embervale",
     tagline:"Browser Action-Adventure Game",
@@ -275,6 +339,8 @@ const projects = [
   },
   {
     id:"nico",
+    image:"assets/projects/nico-green-hills.png",
+    repo:"https://github.com/NicholasAryelFerreira/super-nico-world",
     icon:"🍄",
     title:"Super Nico World",
     tagline:"Browser Platformer From Code",
@@ -307,9 +373,16 @@ function renderCards(filter){
       const primaryTag = p.cats.includes('ai') ? 'AI / LLM' : (p.cats.includes('game') ? 'Game' : 'Full-Stack');
       const el = document.createElement('div');
       el.className='card';
+      el.dataset.project=p.id;
+      el.tabIndex=0;
+      el.setAttribute('role','button');
+      el.setAttribute('aria-label','Open '+p.title+' project details');
       el.style.setProperty('--bar',p.bar);
       if(p.featured) el.classList.add('featured');
       el.innerHTML = `
+        ${p.image
+          ? `<div class="shot"><img src="${p.image}" alt="${p.title} product screenshot" loading="lazy"></div>`
+          : `<div class="shot shot-fallback" role="img" aria-label="Email routing service workflow"><span class="flow-node">Inbox</span><span class="flow-node">Classify</span><span class="flow-node">Route</span></div>`}
         ${p.featured?'<span class="ribbon">★ Featured</span>':''}
         <div class="top">
           <div class="icon">${p.icon}</div>
@@ -322,6 +395,9 @@ function renderCards(filter){
         <div class="stack">${p.stack.map(s=>`<span class="pill">${s}</span>`).join('')}</div>
         <div class="more">View details →</div>`;
       el.addEventListener('click',()=>openModal(p));
+      el.addEventListener('keydown',e=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openModal(p); }
+      });
       grid.appendChild(el);
     });
 }
@@ -329,7 +405,7 @@ function renderCards(filter){
 function openModal(p){
   modal.innerHTML = `
     <div class="mhead">
-      <button class="close" onclick="closeModal()">×</button>
+      <button class="close" onclick="closeModal()" aria-label="Close project details">×</button>
       <div class="top">
         <div class="icon">${p.icon}</div>
         <div>
@@ -339,6 +415,7 @@ function openModal(p){
       </div>
     </div>
     <div class="mbody">
+      ${p.image?`<figure class="modal-shot ${p.id==='glotta'?'glotta':''} ${p.id==='embervale'?'pixel':''}"><img src="${p.image}" alt="${p.title} product screenshot"></figure>`:''}
       <section>
         <h4>Overview</h4>
         <p class="lede">${p.desc}</p>
@@ -355,6 +432,7 @@ function openModal(p){
         <h4>Tech stack</h4>
         <div class="mstack">${p.stack.map(s=>`<span class="pill">${s}</span>`).join('')}</div>
       </section>
+      <a class="repo-button" href="${p.repo}" target="_blank" rel="noopener">View repository on GitHub →</a>
     </div>`;
   overlay.classList.add('open');
   document.body.style.overflow='hidden';
@@ -368,8 +446,12 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 
 document.getElementById('filters').addEventListener('click',e=>{
   if(!e.target.classList.contains('chip')) return;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.chip').forEach(c=>{
+    c.classList.remove('active');
+    c.setAttribute('aria-pressed','false');
+  });
   e.target.classList.add('active');
+  e.target.setAttribute('aria-pressed','true');
   renderCards(e.target.dataset.filter);
 });
 
