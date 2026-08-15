@@ -307,14 +307,14 @@ const projects = [
     icon:"🌐",
     featured:true,
     title:"Glotta",
-    tagline:"Real-Time Sermon Translation",
+    tagline:"Real-Time Translation for Live Events",
     cats:["ai","fullstack"],
     bar:"linear-gradient(90deg,#c084fc,#5b8dff)",
-    desc:"A live translation app for sermons: a speaker starts a session and displays a QR code, and listeners hear translated audio with captions in their phone browser.",
+    desc:"A real-time translation platform for lectures, trainings, sermons, and other live spoken events: a speaker starts a session and listeners hear translated audio with captions in their browser.",
     stack:["Node.js","WebSockets","Gemini Live","Expo / React Native"],
     how:"Speaker audio streams over WebSockets to a Node.js relay, which uses Google Gemini Live Translate to generate multilingual audio and captions. Listeners join instantly by scanning a QR code in any browser — no app install. One translation stream per active language lets many listeners share a session efficiently.",
     highlights:[
-      "Accessibility for multilingual services — scan a QR code, pick from 70+ languages, and get near real-time translated audio.",
+      "Accessibility for multilingual live events — scan a QR code, pick from 70+ languages, and get near real-time translated audio.",
       "Full-stack JavaScript across a Node relay, browser listener experience, and an Expo/React Native speaker app.",
       "Production reliability: QR/session recovery after restarts, server-side API key handling, listener audio buffering, reconnect logic, and live per-language stats."
     ]
